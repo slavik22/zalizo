@@ -1,0 +1,573 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		019D30710C98B3D9B06D4B0F /* IntervalKind+UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = B931BBD26433CE5161D5379E /* IntervalKind+UI.swift */; };
+		04FE26E51EBB08772413772F /* WorkoutListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA2968EDD4A164A2E633F7F /* WorkoutListView.swift */; };
+		0876351B398DC7C5CFB33844 /* ZalizoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3A6E6D6833EF03FFD075C7 /* ZalizoApp.swift */; };
+		08B31BA23D30F80059B68282 /* SessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44A5B05B75190F64F883E6E3 /* SessionState.swift */; };
+		09A8E4FE4FF44A72795AF66E /* WorkoutEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 795EE1B2C56C949CD5E6D69F /* WorkoutEditorView.swift */; };
+		120031B20ACC96682F7668F4 /* NodeEditors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B906F4474666EA875FBF842 /* NodeEditors.swift */; };
+		277A00F5E25F04656AE2C25B /* WorkoutComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20E91D1A95B0192A40C740BF /* WorkoutComponent.swift */; };
+		312F80FD8B0479788D7CF06B /* Repository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21E7DD57E53113638C4CD7C8 /* Repository.swift */; };
+		3597FE132B6E9CF4D81715CF /* DurationFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA9F8EDC5413D852565A71E /* DurationFormatter.swift */; };
+		3A38822CDFA1F55C937D2E97 /* SessionFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1C1A0581BBB561DB9C14476 /* SessionFeedback.swift */; };
+		4D35C9F6D85A315358A781BD /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF4304B6B39F2089CC6C8A4E /* WorkoutSession.swift */; };
+		558902A40D342D9A74A1F047 /* WorkoutTreeEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9EDB76C5D57BF1D167702A /* WorkoutTreeEditing.swift */; };
+		70BEB7BA98AED16BED0F89ED /* RunWorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31B7156B3F5611C76AD7A33C /* RunWorkoutView.swift */; };
+		7CD825961DD64AF4404C0B3A /* WorkoutTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB2F6BD7FA2223B1A30037A /* WorkoutTemplate.swift */; };
+		9851A87D3CBC5DFCC88A93E7 /* SessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4718FF3072EDAA0D4C697CB2 /* SessionTests.swift */; };
+		A7AEEEE07D0B3AD9A8DBE9D2 /* DocumentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C35BFD13BAE0CC9ADE24838D /* DocumentStore.swift */; };
+		B259D4B073E119E34997A2D8 /* WorkoutVisitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB8A77AB9EE8EEB466E4913 /* WorkoutVisitor.swift */; };
+		B92AEE68348A7DC78779AFA0 /* TimeSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A88ACE7A6BD94AF1A0F18B2 /* TimeSource.swift */; };
+		E2B4DF4330C08888A7A4891B /* Workout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C7BE42E642E4FD8B205CAF /* Workout.swift */; };
+		F938C82CEDE38C0D908162C9 /* CompositeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2453C4957640812CECDBD8A9 /* CompositeTests.swift */; };
+		FCCE4A91A5888858D18FF909 /* WorkoutSessionObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A4F0C2CE203ED76A6328995 /* WorkoutSessionObserver.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F4212EC10E5594936CC165A2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 93C97FA764D98F18C85AC66F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 066DA49F75C4CD477E33A749;
+			remoteInfo = Zalizo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0A88ACE7A6BD94AF1A0F18B2 /* TimeSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeSource.swift; sourceTree = "<group>"; };
+		20E91D1A95B0192A40C740BF /* WorkoutComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutComponent.swift; sourceTree = "<group>"; };
+		21E7DD57E53113638C4CD7C8 /* Repository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Repository.swift; sourceTree = "<group>"; };
+		2453C4957640812CECDBD8A9 /* CompositeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositeTests.swift; sourceTree = "<group>"; };
+		2D9EDB76C5D57BF1D167702A /* WorkoutTreeEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTreeEditing.swift; sourceTree = "<group>"; };
+		2ECE3CBAD49025E96B1638B8 /* ZalizoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ZalizoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		31B7156B3F5611C76AD7A33C /* RunWorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunWorkoutView.swift; sourceTree = "<group>"; };
+		3AB8A77AB9EE8EEB466E4913 /* WorkoutVisitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutVisitor.swift; sourceTree = "<group>"; };
+		3B906F4474666EA875FBF842 /* NodeEditors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeEditors.swift; sourceTree = "<group>"; };
+		44A5B05B75190F64F883E6E3 /* SessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionState.swift; sourceTree = "<group>"; };
+		4718FF3072EDAA0D4C697CB2 /* SessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTests.swift; sourceTree = "<group>"; };
+		4A4F0C2CE203ED76A6328995 /* WorkoutSessionObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSessionObserver.swift; sourceTree = "<group>"; };
+		4CB2F6BD7FA2223B1A30037A /* WorkoutTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTemplate.swift; sourceTree = "<group>"; };
+		55E3CD83BA79431921AB8F6B /* Zalizo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Zalizo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		795EE1B2C56C949CD5E6D69F /* WorkoutEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutEditorView.swift; sourceTree = "<group>"; };
+		8C3A6E6D6833EF03FFD075C7 /* ZalizoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZalizoApp.swift; sourceTree = "<group>"; };
+		B931BBD26433CE5161D5379E /* IntervalKind+UI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IntervalKind+UI.swift"; sourceTree = "<group>"; };
+		C1C1A0581BBB561DB9C14476 /* SessionFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionFeedback.swift; sourceTree = "<group>"; };
+		C35BFD13BAE0CC9ADE24838D /* DocumentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentStore.swift; sourceTree = "<group>"; };
+		CF4304B6B39F2089CC6C8A4E /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
+		D9C7BE42E642E4FD8B205CAF /* Workout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workout.swift; sourceTree = "<group>"; };
+		EEA2968EDD4A164A2E633F7F /* WorkoutListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutListView.swift; sourceTree = "<group>"; };
+		FFA9F8EDC5413D852565A71E /* DurationFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DurationFormatter.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		105EDC8C5BE56E6A2B8352F4 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				C1C1A0581BBB561DB9C14476 /* SessionFeedback.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		1633D36C8FE14005FDF21528 /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				3B906F4474666EA875FBF842 /* NodeEditors.swift */,
+				795EE1B2C56C949CD5E6D69F /* WorkoutEditorView.swift */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
+		178C422462C07E7546E36589 /* Run */ = {
+			isa = PBXGroup;
+			children = (
+				31B7156B3F5611C76AD7A33C /* RunWorkoutView.swift */,
+			);
+			path = Run;
+			sourceTree = "<group>";
+		};
+		29704EAE1EAA7E43A68753A5 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				C35BFD13BAE0CC9ADE24838D /* DocumentStore.swift */,
+				21E7DD57E53113638C4CD7C8 /* Repository.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		31F67B6E49E406177F48C1F1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				55E3CD83BA79431921AB8F6B /* Zalizo.app */,
+				2ECE3CBAD49025E96B1638B8 /* ZalizoTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		36EC5FC03DA05FBE35ADD4E1 /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				44A5B05B75190F64F883E6E3 /* SessionState.swift */,
+				0A88ACE7A6BD94AF1A0F18B2 /* TimeSource.swift */,
+				CF4304B6B39F2089CC6C8A4E /* WorkoutSession.swift */,
+				4A4F0C2CE203ED76A6328995 /* WorkoutSessionObserver.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		3927EDAAD072E59FA900785C /* Zalizo */ = {
+			isa = PBXGroup;
+			children = (
+				B9C370EE44C966DAA56EB800 /* App */,
+				660EDE5911ECD26478A8790A /* Domain */,
+				29704EAE1EAA7E43A68753A5 /* Persistence */,
+				105EDC8C5BE56E6A2B8352F4 /* Services */,
+				69C3C57D8E1A4D33797277DE /* UI */,
+			);
+			path = Zalizo;
+			sourceTree = "<group>";
+		};
+		6370D245CA949459FCF0B201 /* List */ = {
+			isa = PBXGroup;
+			children = (
+				EEA2968EDD4A164A2E633F7F /* WorkoutListView.swift */,
+			);
+			path = List;
+			sourceTree = "<group>";
+		};
+		660EDE5911ECD26478A8790A /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				FFA9F8EDC5413D852565A71E /* DurationFormatter.swift */,
+				4CB2F6BD7FA2223B1A30037A /* WorkoutTemplate.swift */,
+				8459C0F809FB46E48F3DCD24 /* Composite */,
+				36EC5FC03DA05FBE35ADD4E1 /* Session */,
+				F0E7AE6CBD0646387932DC3C /* Visitors */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		69C3C57D8E1A4D33797277DE /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				BBA5E8F9EBB251181F809692 /* Components */,
+				1633D36C8FE14005FDF21528 /* Editor */,
+				6370D245CA949459FCF0B201 /* List */,
+				178C422462C07E7546E36589 /* Run */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		7077DE5A18FE6930EE805E31 /* ZalizoTests */ = {
+			isa = PBXGroup;
+			children = (
+				2453C4957640812CECDBD8A9 /* CompositeTests.swift */,
+				4718FF3072EDAA0D4C697CB2 /* SessionTests.swift */,
+			);
+			path = ZalizoTests;
+			sourceTree = "<group>";
+		};
+		8459C0F809FB46E48F3DCD24 /* Composite */ = {
+			isa = PBXGroup;
+			children = (
+				D9C7BE42E642E4FD8B205CAF /* Workout.swift */,
+				20E91D1A95B0192A40C740BF /* WorkoutComponent.swift */,
+				2D9EDB76C5D57BF1D167702A /* WorkoutTreeEditing.swift */,
+			);
+			path = Composite;
+			sourceTree = "<group>";
+		};
+		AB3362030D717FECD648C151 = {
+			isa = PBXGroup;
+			children = (
+				3927EDAAD072E59FA900785C /* Zalizo */,
+				7077DE5A18FE6930EE805E31 /* ZalizoTests */,
+				31F67B6E49E406177F48C1F1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B9C370EE44C966DAA56EB800 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8C3A6E6D6833EF03FFD075C7 /* ZalizoApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		BBA5E8F9EBB251181F809692 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				B931BBD26433CE5161D5379E /* IntervalKind+UI.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		F0E7AE6CBD0646387932DC3C /* Visitors */ = {
+			isa = PBXGroup;
+			children = (
+				3AB8A77AB9EE8EEB466E4913 /* WorkoutVisitor.swift */,
+			);
+			path = Visitors;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		066DA49F75C4CD477E33A749 /* Zalizo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6EB523536651A511413AF6CF /* Build configuration list for PBXNativeTarget "Zalizo" */;
+			buildPhases = (
+				A959EA92B1E920C75F57E7B6 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Zalizo;
+			packageProductDependencies = (
+			);
+			productName = Zalizo;
+			productReference = 55E3CD83BA79431921AB8F6B /* Zalizo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C99A3169094474D2ECB6DC2B /* ZalizoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 92AAADAAE58365FEE8D5C314 /* Build configuration list for PBXNativeTarget "ZalizoTests" */;
+			buildPhases = (
+				DD782639E6E1720FD7A3672B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5B2F829B2DD5A50BB440DB70 /* PBXTargetDependency */,
+			);
+			name = ZalizoTests;
+			packageProductDependencies = (
+			);
+			productName = ZalizoTests;
+			productReference = 2ECE3CBAD49025E96B1638B8 /* ZalizoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		93C97FA764D98F18C85AC66F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 17A2785B4E044ECC3099EE06 /* Build configuration list for PBXProject "Zalizo" */;
+			developmentRegion = uk;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				uk,
+			);
+			mainGroup = AB3362030D717FECD648C151;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 31F67B6E49E406177F48C1F1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				066DA49F75C4CD477E33A749 /* Zalizo */,
+				C99A3169094474D2ECB6DC2B /* ZalizoTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A959EA92B1E920C75F57E7B6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A7AEEEE07D0B3AD9A8DBE9D2 /* DocumentStore.swift in Sources */,
+				3597FE132B6E9CF4D81715CF /* DurationFormatter.swift in Sources */,
+				019D30710C98B3D9B06D4B0F /* IntervalKind+UI.swift in Sources */,
+				120031B20ACC96682F7668F4 /* NodeEditors.swift in Sources */,
+				312F80FD8B0479788D7CF06B /* Repository.swift in Sources */,
+				70BEB7BA98AED16BED0F89ED /* RunWorkoutView.swift in Sources */,
+				3A38822CDFA1F55C937D2E97 /* SessionFeedback.swift in Sources */,
+				08B31BA23D30F80059B68282 /* SessionState.swift in Sources */,
+				B92AEE68348A7DC78779AFA0 /* TimeSource.swift in Sources */,
+				E2B4DF4330C08888A7A4891B /* Workout.swift in Sources */,
+				277A00F5E25F04656AE2C25B /* WorkoutComponent.swift in Sources */,
+				09A8E4FE4FF44A72795AF66E /* WorkoutEditorView.swift in Sources */,
+				04FE26E51EBB08772413772F /* WorkoutListView.swift in Sources */,
+				4D35C9F6D85A315358A781BD /* WorkoutSession.swift in Sources */,
+				FCCE4A91A5888858D18FF909 /* WorkoutSessionObserver.swift in Sources */,
+				7CD825961DD64AF4404C0B3A /* WorkoutTemplate.swift in Sources */,
+				558902A40D342D9A74A1F047 /* WorkoutTreeEditing.swift in Sources */,
+				B259D4B073E119E34997A2D8 /* WorkoutVisitor.swift in Sources */,
+				0876351B398DC7C5CFB33844 /* ZalizoApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD782639E6E1720FD7A3672B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F938C82CEDE38C0D908162C9 /* CompositeTests.swift in Sources */,
+				9851A87D3CBC5DFCC88A93E7 /* SessionTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5B2F829B2DD5A50BB440DB70 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 066DA49F75C4CD477E33A749 /* Zalizo */;
+			targetProxy = F4212EC10E5594936CC165A2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		114F4DD17A29361767E912EE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ua.oop.ZalizoTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Zalizo.app/Zalizo";
+			};
+			name = Debug;
+		};
+		169237D248D9AD6BBA09A9AA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		673D390325407421FA758D6F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = uk;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDevelopmentRegion = uk;
+				INFOPLIST_KEY_CFBundleDisplayName = "Залізо";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ua.oop.zalizo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		911B5AC6D94ABAF1EFDA517B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = uk;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDevelopmentRegion = uk;
+				INFOPLIST_KEY_CFBundleDisplayName = "Залізо";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ua.oop.zalizo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BA2FE958743C5C504F4C8607 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ua.oop.ZalizoTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Zalizo.app/Zalizo";
+			};
+			name = Release;
+		};
+		FB9C0B78F3CA2DED2E4B6CD2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		17A2785B4E044ECC3099EE06 /* Build configuration list for PBXProject "Zalizo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FB9C0B78F3CA2DED2E4B6CD2 /* Debug */,
+				169237D248D9AD6BBA09A9AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6EB523536651A511413AF6CF /* Build configuration list for PBXNativeTarget "Zalizo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				673D390325407421FA758D6F /* Debug */,
+				911B5AC6D94ABAF1EFDA517B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		92AAADAAE58365FEE8D5C314 /* Build configuration list for PBXNativeTarget "ZalizoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				114F4DD17A29361767E912EE /* Debug */,
+				BA2FE958743C5C504F4C8607 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 93C97FA764D98F18C85AC66F /* Project object */;
+}
