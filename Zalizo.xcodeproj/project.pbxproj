@@ -13,14 +13,17 @@
 		08B31BA23D30F80059B68282 /* SessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44A5B05B75190F64F883E6E3 /* SessionState.swift */; };
 		09A8E4FE4FF44A72795AF66E /* WorkoutEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 795EE1B2C56C949CD5E6D69F /* WorkoutEditorView.swift */; };
 		120031B20ACC96682F7668F4 /* NodeEditors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B906F4474666EA875FBF842 /* NodeEditors.swift */; };
+		1B2257A7543750BA9975EEFE /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEDC7867FB32FCB10EDE2962 /* Formatting.swift */; };
 		277A00F5E25F04656AE2C25B /* WorkoutComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20E91D1A95B0192A40C740BF /* WorkoutComponent.swift */; };
 		312F80FD8B0479788D7CF06B /* Repository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21E7DD57E53113638C4CD7C8 /* Repository.swift */; };
 		3597FE132B6E9CF4D81715CF /* DurationFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA9F8EDC5413D852565A71E /* DurationFormatter.swift */; };
 		3A38822CDFA1F55C937D2E97 /* SessionFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1C1A0581BBB561DB9C14476 /* SessionFeedback.swift */; };
 		4D35C9F6D85A315358A781BD /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF4304B6B39F2089CC6C8A4E /* WorkoutSession.swift */; };
 		558902A40D342D9A74A1F047 /* WorkoutTreeEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9EDB76C5D57BF1D167702A /* WorkoutTreeEditing.swift */; };
+		5C66FEDB7F4A9ECA8856F1B5 /* Exercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA981411DA29B828F82DA17 /* Exercise.swift */; };
 		70BEB7BA98AED16BED0F89ED /* RunWorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31B7156B3F5611C76AD7A33C /* RunWorkoutView.swift */; };
 		7CD825961DD64AF4404C0B3A /* WorkoutTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB2F6BD7FA2223B1A30037A /* WorkoutTemplate.swift */; };
+		7E5FD4F6156779DD9B062C42 /* Tracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E627CF54A00AA3E52709163 /* Tracking.swift */; };
 		9851A87D3CBC5DFCC88A93E7 /* SessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4718FF3072EDAA0D4C697CB2 /* SessionTests.swift */; };
 		A7AEEEE07D0B3AD9A8DBE9D2 /* DocumentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C35BFD13BAE0CC9ADE24838D /* DocumentStore.swift */; };
 		B259D4B073E119E34997A2D8 /* WorkoutVisitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB8A77AB9EE8EEB466E4913 /* WorkoutVisitor.swift */; };
@@ -42,6 +45,7 @@
 
 /* Begin PBXFileReference section */
 		0A88ACE7A6BD94AF1A0F18B2 /* TimeSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeSource.swift; sourceTree = "<group>"; };
+		1E627CF54A00AA3E52709163 /* Tracking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tracking.swift; sourceTree = "<group>"; };
 		20E91D1A95B0192A40C740BF /* WorkoutComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutComponent.swift; sourceTree = "<group>"; };
 		21E7DD57E53113638C4CD7C8 /* Repository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Repository.swift; sourceTree = "<group>"; };
 		2453C4957640812CECDBD8A9 /* CompositeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositeTests.swift; sourceTree = "<group>"; };
@@ -60,9 +64,11 @@
 		B931BBD26433CE5161D5379E /* IntervalKind+UI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IntervalKind+UI.swift"; sourceTree = "<group>"; };
 		C1C1A0581BBB561DB9C14476 /* SessionFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionFeedback.swift; sourceTree = "<group>"; };
 		C35BFD13BAE0CC9ADE24838D /* DocumentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentStore.swift; sourceTree = "<group>"; };
+		CEDC7867FB32FCB10EDE2962 /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatting.swift; sourceTree = "<group>"; };
 		CF4304B6B39F2089CC6C8A4E /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
 		D9C7BE42E642E4FD8B205CAF /* Workout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workout.swift; sourceTree = "<group>"; };
 		EEA2968EDD4A164A2E633F7F /* WorkoutListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutListView.swift; sourceTree = "<group>"; };
+		FBA981411DA29B828F82DA17 /* Exercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exercise.swift; sourceTree = "<group>"; };
 		FFA9F8EDC5413D852565A71E /* DurationFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DurationFormatter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -145,8 +151,10 @@
 			isa = PBXGroup;
 			children = (
 				FFA9F8EDC5413D852565A71E /* DurationFormatter.swift */,
+				CEDC7867FB32FCB10EDE2962 /* Formatting.swift */,
 				4CB2F6BD7FA2223B1A30037A /* WorkoutTemplate.swift */,
 				8459C0F809FB46E48F3DCD24 /* Composite */,
+				BB1CA0F1016F82458DB3390A /* Gym */,
 				36EC5FC03DA05FBE35ADD4E1 /* Session */,
 				F0E7AE6CBD0646387932DC3C /* Visitors */,
 			);
@@ -198,6 +206,15 @@
 				8C3A6E6D6833EF03FFD075C7 /* ZalizoApp.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		BB1CA0F1016F82458DB3390A /* Gym */ = {
+			isa = PBXGroup;
+			children = (
+				FBA981411DA29B828F82DA17 /* Exercise.swift */,
+				1E627CF54A00AA3E52709163 /* Tracking.swift */,
+			);
+			path = Gym;
 			sourceTree = "<group>";
 		};
 		BBA5E8F9EBB251181F809692 /* Components */ = {
@@ -292,6 +309,8 @@
 			files = (
 				A7AEEEE07D0B3AD9A8DBE9D2 /* DocumentStore.swift in Sources */,
 				3597FE132B6E9CF4D81715CF /* DurationFormatter.swift in Sources */,
+				5C66FEDB7F4A9ECA8856F1B5 /* Exercise.swift in Sources */,
+				1B2257A7543750BA9975EEFE /* Formatting.swift in Sources */,
 				019D30710C98B3D9B06D4B0F /* IntervalKind+UI.swift in Sources */,
 				120031B20ACC96682F7668F4 /* NodeEditors.swift in Sources */,
 				312F80FD8B0479788D7CF06B /* Repository.swift in Sources */,
@@ -299,6 +318,7 @@
 				3A38822CDFA1F55C937D2E97 /* SessionFeedback.swift in Sources */,
 				08B31BA23D30F80059B68282 /* SessionState.swift in Sources */,
 				B92AEE68348A7DC78779AFA0 /* TimeSource.swift in Sources */,
+				7E5FD4F6156779DD9B062C42 /* Tracking.swift in Sources */,
 				E2B4DF4330C08888A7A4891B /* Workout.swift in Sources */,
 				277A00F5E25F04656AE2C25B /* WorkoutComponent.swift in Sources */,
 				09A8E4FE4FF44A72795AF66E /* WorkoutEditorView.swift in Sources */,
