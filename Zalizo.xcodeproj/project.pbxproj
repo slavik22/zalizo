@@ -25,6 +25,7 @@
 		7CD825961DD64AF4404C0B3A /* WorkoutTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB2F6BD7FA2223B1A30037A /* WorkoutTemplate.swift */; };
 		7E5FD4F6156779DD9B062C42 /* Tracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E627CF54A00AA3E52709163 /* Tracking.swift */; };
 		9851A87D3CBC5DFCC88A93E7 /* SessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4718FF3072EDAA0D4C697CB2 /* SessionTests.swift */; };
+		A4E6C5D98353EDD66049CB97 /* Program.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1304497F92967D258A8C8E86 /* Program.swift */; };
 		A7AEEEE07D0B3AD9A8DBE9D2 /* DocumentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C35BFD13BAE0CC9ADE24838D /* DocumentStore.swift */; };
 		B259D4B073E119E34997A2D8 /* WorkoutVisitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB8A77AB9EE8EEB466E4913 /* WorkoutVisitor.swift */; };
 		B92AEE68348A7DC78779AFA0 /* TimeSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A88ACE7A6BD94AF1A0F18B2 /* TimeSource.swift */; };
@@ -45,6 +46,7 @@
 
 /* Begin PBXFileReference section */
 		0A88ACE7A6BD94AF1A0F18B2 /* TimeSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeSource.swift; sourceTree = "<group>"; };
+		1304497F92967D258A8C8E86 /* Program.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Program.swift; sourceTree = "<group>"; };
 		1E627CF54A00AA3E52709163 /* Tracking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tracking.swift; sourceTree = "<group>"; };
 		20E91D1A95B0192A40C740BF /* WorkoutComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutComponent.swift; sourceTree = "<group>"; };
 		21E7DD57E53113638C4CD7C8 /* Repository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Repository.swift; sourceTree = "<group>"; };
@@ -212,6 +214,7 @@
 			isa = PBXGroup;
 			children = (
 				FBA981411DA29B828F82DA17 /* Exercise.swift */,
+				1304497F92967D258A8C8E86 /* Program.swift */,
 				1E627CF54A00AA3E52709163 /* Tracking.swift */,
 			);
 			path = Gym;
@@ -313,6 +316,7 @@
 				1B2257A7543750BA9975EEFE /* Formatting.swift in Sources */,
 				019D30710C98B3D9B06D4B0F /* IntervalKind+UI.swift in Sources */,
 				120031B20ACC96682F7668F4 /* NodeEditors.swift in Sources */,
+				A4E6C5D98353EDD66049CB97 /* Program.swift in Sources */,
 				312F80FD8B0479788D7CF06B /* Repository.swift in Sources */,
 				70BEB7BA98AED16BED0F89ED /* RunWorkoutView.swift in Sources */,
 				3A38822CDFA1F55C937D2E97 /* SessionFeedback.swift in Sources */,
