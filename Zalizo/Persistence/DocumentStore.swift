@@ -60,6 +60,8 @@ final class DocumentStore<Entity: StorableDocument> {
 }
 
 typealias WorkoutLibrary = DocumentStore<Workout>
+typealias ProgramLibrary = DocumentStore<Program>
+typealias TrainingHistory = DocumentStore<TrainingSession>
 
 // MARK: - Інтервальні тренування
 
@@ -80,5 +82,17 @@ extension DocumentStore where Entity == Workout {
         let copy = workout.duplicated()
         save(copy)
         return copy
+    }
+}
+
+// MARK: - Програми
+
+extension DocumentStore where Entity == Program {
+    @discardableResult
+    func create(from template: ProgramTemplate? = nil, finisher: UUID? = nil) -> Program {
+        var program = template?.make(finisher: finisher) ?? Program(name: "Нова програма")
+        program.createdAt = Date()
+        save(program)
+        return program
     }
 }
