@@ -107,3 +107,18 @@ extension Workout: @MainActor StorableDocument {
     static var documentKind: String { "workout" }
     var sortDate: Date { createdAt }
 }
+
+extension Program: @MainActor StorableDocument {
+    static var documentKind: String { "program" }
+    var sortDate: Date { createdAt }
+}
+
+extension TrainingSession: @MainActor StorableDocument {
+    static var documentKind: String { "session" }
+    var sortDate: Date { startedAt }
+}
+
+extension Exercise: @MainActor StorableDocument {
+    static var documentKind: String { "exercise" }
+    var sortDate: Date { createdAt }
+}
