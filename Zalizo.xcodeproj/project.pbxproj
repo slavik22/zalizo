@@ -34,6 +34,7 @@
 		E2B4DF4330C08888A7A4891B /* Workout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C7BE42E642E4FD8B205CAF /* Workout.swift */; };
 		F426D300A8AF6CC4038D30F4 /* ExerciseLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3755CF7665C90AAC6B6B9D2B /* ExerciseLibrary.swift */; };
 		F938C82CEDE38C0D908162C9 /* CompositeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2453C4957640812CECDBD8A9 /* CompositeTests.swift */; };
+		FCC5900880252767837539A8 /* ProgressAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F89D4B6B4BAFA50953F783C0 /* ProgressAnalyzer.swift */; };
 		FCCE4A91A5888858D18FF909 /* WorkoutSessionObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A4F0C2CE203ED76A6328995 /* WorkoutSessionObserver.swift */; };
 /* End PBXBuildFile section */
 
@@ -76,6 +77,7 @@
 		CF4304B6B39F2089CC6C8A4E /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
 		D9C7BE42E642E4FD8B205CAF /* Workout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workout.swift; sourceTree = "<group>"; };
 		EEA2968EDD4A164A2E633F7F /* WorkoutListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutListView.swift; sourceTree = "<group>"; };
+		F89D4B6B4BAFA50953F783C0 /* ProgressAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressAnalyzer.swift; sourceTree = "<group>"; };
 		FBA981411DA29B828F82DA17 /* Exercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exercise.swift; sourceTree = "<group>"; };
 		FFA9F8EDC5413D852565A71E /* DurationFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DurationFormatter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -222,6 +224,7 @@
 			children = (
 				FBA981411DA29B828F82DA17 /* Exercise.swift */,
 				1304497F92967D258A8C8E86 /* Program.swift */,
+				F89D4B6B4BAFA50953F783C0 /* ProgressAnalyzer.swift */,
 				8B8FF17443DF1C7EA57AE2D0 /* SessionCommand.swift */,
 				1E627CF54A00AA3E52709163 /* Tracking.swift */,
 				8B7DC4C83199A7ECE621559B /* TrainingSession.swift */,
@@ -327,6 +330,7 @@
 				019D30710C98B3D9B06D4B0F /* IntervalKind+UI.swift in Sources */,
 				120031B20ACC96682F7668F4 /* NodeEditors.swift in Sources */,
 				A4E6C5D98353EDD66049CB97 /* Program.swift in Sources */,
+				FCC5900880252767837539A8 /* ProgressAnalyzer.swift in Sources */,
 				312F80FD8B0479788D7CF06B /* Repository.swift in Sources */,
 				70BEB7BA98AED16BED0F89ED /* RunWorkoutView.swift in Sources */,
 				C133ECEF9EC06453D8BCFF03 /* SessionCommand.swift in Sources */,
