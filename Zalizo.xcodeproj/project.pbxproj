@@ -17,6 +17,7 @@
 		1A6029B2D5DCBB194D1BB40E /* ProgramEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0F28C10757B4D94DCD96771 /* ProgramEditorView.swift */; };
 		1B2257A7543750BA9975EEFE /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEDC7867FB32FCB10EDE2962 /* Formatting.swift */; };
 		1C20FA04660889FED05948B9 /* TrainingRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFC192492C2C43926ACE6927 /* TrainingRecorder.swift */; };
+		21588EA13C9410525BD541B9 /* GymTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98EFC3FD58D2EF03FB476C70 /* GymTests.swift */; };
 		277A00F5E25F04656AE2C25B /* WorkoutComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20E91D1A95B0192A40C740BF /* WorkoutComponent.swift */; };
 		312F80FD8B0479788D7CF06B /* Repository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21E7DD57E53113638C4CD7C8 /* Repository.swift */; };
 		3597FE132B6E9CF4D81715CF /* DurationFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA9F8EDC5413D852565A71E /* DurationFormatter.swift */; };
@@ -84,6 +85,7 @@
 		8B7DC4C83199A7ECE621559B /* TrainingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingSession.swift; sourceTree = "<group>"; };
 		8B8FF17443DF1C7EA57AE2D0 /* SessionCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCommand.swift; sourceTree = "<group>"; };
 		8C3A6E6D6833EF03FFD075C7 /* ZalizoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZalizoApp.swift; sourceTree = "<group>"; };
+		98EFC3FD58D2EF03FB476C70 /* GymTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GymTests.swift; sourceTree = "<group>"; };
 		A367B404AD088E079515EA87 /* SessionSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSummaryView.swift; sourceTree = "<group>"; };
 		A6E09A535816B7E5AAF62E6D /* GymComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GymComponents.swift; sourceTree = "<group>"; };
 		B4580F8DA7EA4414D0513380 /* SampleDataSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataSeeder.swift; sourceTree = "<group>"; };
@@ -232,6 +234,7 @@
 			isa = PBXGroup;
 			children = (
 				2453C4957640812CECDBD8A9 /* CompositeTests.swift */,
+				98EFC3FD58D2EF03FB476C70 /* GymTests.swift */,
 				4718FF3072EDAA0D4C697CB2 /* SessionTests.swift */,
 			);
 			path = ZalizoTests;
@@ -441,6 +444,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F938C82CEDE38C0D908162C9 /* CompositeTests.swift in Sources */,
+				21588EA13C9410525BD541B9 /* GymTests.swift in Sources */,
 				9851A87D3CBC5DFCC88A93E7 /* SessionTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
