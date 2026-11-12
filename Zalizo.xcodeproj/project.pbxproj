@@ -35,6 +35,7 @@
 		84C99BAB1B0102EDCB40223B /* MovementPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = E197048E51D885C2DF58FB54 /* MovementPattern.swift */; };
 		8C73D64A6321093A71C96000 /* GymComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6E09A535816B7E5AAF62E6D /* GymComponents.swift */; };
 		8E4B2FCB7BEDFBB77796DACF /* ExerciseListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D98FC19241B987E8A43BD2D /* ExerciseListView.swift */; };
+		94F7130C49991B2FB365B0F1 /* ExerciseFigure.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3123E95217CF327297F8087B /* ExerciseFigure.swift */; };
 		9851A87D3CBC5DFCC88A93E7 /* SessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4718FF3072EDAA0D4C697CB2 /* SessionTests.swift */; };
 		A4E6C5D98353EDD66049CB97 /* Program.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1304497F92967D258A8C8E86 /* Program.swift */; };
 		A7AEEEE07D0B3AD9A8DBE9D2 /* DocumentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C35BFD13BAE0CC9ADE24838D /* DocumentStore.swift */; };
@@ -74,6 +75,7 @@
 		2D98FC19241B987E8A43BD2D /* ExerciseListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseListView.swift; sourceTree = "<group>"; };
 		2D9EDB76C5D57BF1D167702A /* WorkoutTreeEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTreeEditing.swift; sourceTree = "<group>"; };
 		2ECE3CBAD49025E96B1638B8 /* ZalizoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ZalizoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3123E95217CF327297F8087B /* ExerciseFigure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseFigure.swift; sourceTree = "<group>"; };
 		31B7156B3F5611C76AD7A33C /* RunWorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunWorkoutView.swift; sourceTree = "<group>"; };
 		3755CF7665C90AAC6B6B9D2B /* ExerciseLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseLibrary.swift; sourceTree = "<group>"; };
 		3AB8A77AB9EE8EEB466E4913 /* WorkoutVisitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutVisitor.swift; sourceTree = "<group>"; };
@@ -318,6 +320,7 @@
 		BBA5E8F9EBB251181F809692 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				3123E95217CF327297F8087B /* ExerciseFigure.swift */,
 				A6E09A535816B7E5AAF62E6D /* GymComponents.swift */,
 				B931BBD26433CE5161D5379E /* IntervalKind+UI.swift */,
 			);
@@ -419,6 +422,7 @@
 				A7AEEEE07D0B3AD9A8DBE9D2 /* DocumentStore.swift in Sources */,
 				3597FE132B6E9CF4D81715CF /* DurationFormatter.swift in Sources */,
 				5C66FEDB7F4A9ECA8856F1B5 /* Exercise.swift in Sources */,
+				94F7130C49991B2FB365B0F1 /* ExerciseFigure.swift in Sources */,
 				C9C32FA711044A892E6BE43B /* ExerciseIllustration.swift in Sources */,
 				F426D300A8AF6CC4038D30F4 /* ExerciseLibrary.swift in Sources */,
 				8E4B2FCB7BEDFBB77796DACF /* ExerciseListView.swift in Sources */,
