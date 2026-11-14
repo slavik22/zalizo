@@ -79,15 +79,24 @@ struct ExerciseDetailView: View {
 
         List {
             Section {
-                HStack(spacing: 14) {
-                    ExerciseBadge(exercise: exercise, size: 56)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(exercise.muscle.title).font(.headline)
+                VStack(spacing: 12) {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .fill(exercise.muscle.color.opacity(0.12))
+                        ExerciseFigure(illustration: .make(for: exercise), animated: true)
+                            .padding(16)
+                    }
+                    .frame(height: 240)
+                    HStack {
+                        Label(exercise.muscle.title, systemImage: "figure.strengthtraining.traditional")
+                            .foregroundStyle(exercise.muscle.color)
+                        Spacer()
                         Text("\(exercise.equipment.title) · \(exercise.tracking.title)")
-                            .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
+                    .font(.subheadline.weight(.medium))
                 }
+                .listRowInsets(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
             }
 
             if records.sessionCount > 0 {
