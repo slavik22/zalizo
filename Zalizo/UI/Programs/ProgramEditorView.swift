@@ -5,8 +5,10 @@ struct ProgramEditorView: View {
     @Environment(ExerciseLibrary.self) private var exercises
     @Environment(WorkoutLibrary.self) private var workouts
     @Environment(TrainingRecorder.self) private var recorder
+    @Environment(TrainingHistory.self) private var history
     let programID: UUID
 
+    @State private var metric: SessionMetric = .volume
     @State private var showExercisePicker = false
     @State private var showIntervalPicker = false
     @State private var editing: PlannedExercise?
@@ -27,6 +29,15 @@ struct ProgramEditorView: View {
                     set: { name in programs.mutate(programID) { $0.name = name } }
                 ))
                 .font(.title3.weight(.semibold))
+            }
+
+            let points = StatisticsCalculator(sessions: history.items).programSeries(programID, metric: metric)
+            if !points.isEmpty {
+                Section {
+                    ProgramProgressCard(points: points, metric: $metric)
+                } header: {
+                    Text("Прогрес · \(Plural.uk(points.count, "тренування", "тренування", "тренувань"))")
+                }
             }
 
             Section {

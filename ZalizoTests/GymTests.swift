@@ -343,7 +343,9 @@ struct PersistenceTests {
         seeder.seedIfNeeded(defaults: defaults, now: day(100))
         #expect(workouts.items.count == 3)
         #expect(programs.items.count == ProgramTemplate.allCases.count)
-        #expect(history.items.count == 18)
+        let expected = seeder.sampleHistory(programs: Array(programs.items.sorted { $0.createdAt > $1.createdAt }.prefix(3)), now: day(100)).count
+        #expect(history.items.count == expected)
+        #expect(expected > 25)
         #expect(history.items.allSatisfy { $0.finishedAt != nil && $0.startedAt < day(100) })
         let fullBody = try #require(programs.items.first { $0.name == ProgramTemplate.fullBody.title })
         #expect(fullBody.items.contains { if case .intervals = $0 { true } else { false } })

@@ -13,6 +13,9 @@ struct RootView: View {
             Tab("Історія", systemImage: "clock.arrow.circlepath") {
                 HistoryView()
             }
+            Tab("Статистика", systemImage: "chart.bar.xaxis") {
+                StatisticsView()
+            }
             Tab("Вправи", systemImage: "figure.strengthtraining.traditional") {
                 ExerciseListView()
             }
