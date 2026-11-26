@@ -63,18 +63,26 @@ extension MuscleGroup {
     }
 }
 
-/// Кругла «аватарка» вправи з першою літерою, кольором групи м'язів.
+/// Мініатюра вправи: ілюстрація в єдиному стилі на тлі кольору групи м'язів.
 struct ExerciseBadge: View {
     let exercise: Exercise?
     var size: CGFloat = 40
+    var animated = false
 
     var body: some View {
         let color = exercise?.muscle.color ?? .gray
-        Text(String(exercise?.name.prefix(1) ?? "?"))
-            .font(.system(size: size * 0.45, weight: .bold, design: .rounded))
-            .foregroundStyle(color)
-            .frame(width: size, height: size)
-            .background(Circle().fill(color.opacity(0.15)))
+        ZStack {
+            RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
+                .fill(color.opacity(0.13))
+            if let exercise {
+                ExerciseFigure(illustration: .make(for: exercise), animated: animated)
+                    .padding(size * 0.06)
+            } else {
+                Image(systemName: "questionmark")
+                    .foregroundStyle(color)
+            }
+        }
+        .frame(width: size, height: size)
     }
 }
 

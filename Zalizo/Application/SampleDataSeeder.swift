@@ -1,14 +1,14 @@
 import Foundation
 
 /// Під час першого запуску заповнює застосунок прикладами: інтервальні таймери, програми
-/// і 6 тижнів історії з поступовим прогресом, щоб графіки й рекорди було видно одразу.
+/// і 12 тижнів історії з поступовим прогресом, щоб графіки й рекорди було видно одразу.
 struct SampleDataSeeder {
     let workouts: WorkoutLibrary
     let programs: ProgramLibrary
     let history: TrainingHistory
     var calendar = Calendar.current
 
-    static let defaultsKey = "didSeedSampleData.v2"
+    static let defaultsKey = "didSeedSampleData.v3"
 
     func seedIfNeeded(defaults: UserDefaults = .standard, now: Date = Date()) {
         guard !defaults.bool(forKey: Self.defaultsKey) else { return }
@@ -35,12 +35,13 @@ struct SampleDataSeeder {
         }
     }
 
-    /// Push/Pull/Legs тричі на тиждень, вага зростає з 82% до 97% від плану.
-    func sampleHistory(programs: [Program], now: Date, weeks: Int = 6) -> [TrainingSession] {
+    /// Push/Pull/Legs до трьох разів на тиждень (деякі дні пропущено),
+    /// вага зростає з 70% до ~97% від плану.
+    func sampleHistory(programs: [Program], now: Date, weeks: Int = 12) -> [TrainingSession] {
         var sessions: [TrainingSession] = []
         for week in 0..<weeks {
-            let factor = 0.82 + 0.03 * Double(week)
-            for (day, program) in programs.enumerated() {
+            let factor = 0.70 + 0.27 * Double(week) / Double(max(weeks - 1, 1))
+            for (day, program) in programs.enumerated() where (week * 3 + day) % 7 != 4 {
                 let daysAgo = (weeks - 1 - week) * 7 + (6 - day * 2)
                 guard let date = calendar.date(byAdding: .day, value: -daysAgo, to: now),
                       let start = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: date) else { continue }
