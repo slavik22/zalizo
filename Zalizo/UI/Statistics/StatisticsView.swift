@@ -267,10 +267,10 @@ private struct ActivityHeatmap: View {
             HStack(alignment: .top, spacing: 4) {
                 VStack(spacing: 4) {
                     ForEach(Array((weeks.first ?? []).enumerated()), id: \.offset) { index, day in
-                        Text(index % 2 == 0 ? day.date.formatted(.dateTime.weekday(.narrow)) : "")
+                        Text(index % 2 == 0 ? day.date.formatted(.dateTime.weekday(.short)) : "")
                             .font(.system(size: 9))
                             .foregroundStyle(.secondary)
-                            .frame(width: 12)
+                            .frame(width: 16, alignment: .leading)
                             .frame(maxHeight: .infinity)
                     }
                 }
