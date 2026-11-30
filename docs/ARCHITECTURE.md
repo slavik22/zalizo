@@ -1,7 +1,7 @@
 # Архітектура «Залізо»
 
 Документ описує, з чого складається застосунок, як шари залежать один від одного, як рухаються дані
-і де в коді живе кожен патерн ООП. Усі схеми — [Mermaid](https://mermaid.js.org), GitHub малює їх автоматично.
+і де що лежить у коді. Усі схеми — [Mermaid](https://mermaid.js.org), GitHub малює їх автоматично.
 
 **Зміст**
 
@@ -10,11 +10,10 @@
 3. [Модель даних](#3-модель-даних)
 4. [Потік даних: від натискання до екрана](#4-потік-даних-від-натискання-до-екрана)
 5. [Сценарії (sequence diagrams)](#5-сценарії)
-6. [Патерни ООП — класові діаграми](#6-патерни-ооп)
-7. [Зберігання даних](#7-зберігання-даних)
-8. [Ілюстрації вправ](#8-ілюстрації-вправ)
-9. [Тести](#9-тести)
-10. [Структура папок](#10-структура-папок)
+6. [Зберігання даних](#6-зберігання-даних)
+7. [Ілюстрації вправ](#7-ілюстрації-вправ)
+8. [Тести](#8-тести)
+9. [Структура папок](#9-структура-папок)
 
 ---
 
@@ -43,7 +42,7 @@ flowchart TB
         direction LR
         Gym["Gym<br/>Exercise · Program · TrainingSession<br/>Tracking · Commands"]
         Analytics["ProgressAnalyzer<br/>StatisticsCalculator"]
-        Intervals["Інтервали<br/>Composite · Visitor · State"]
+        Intervals["Інтервали<br/>дерево блоків · таймер"]
         Illustr["Illustration<br/>Skeleton · MovementPattern"]
     end
 
@@ -109,7 +108,7 @@ flowchart LR
     R1 --> WL["WorkoutLibrary"]
     R2 --> PL["ProgramLibrary"]
     R3 --> TH["TrainingHistory"]
-    R4 --> EL["ExerciseLibrary<br/>(Facade)"]
+    R4 --> EL["ExerciseLibrary"]
 
     TH --> TR["TrainingRecorder"]
     EL --> TR
@@ -339,262 +338,7 @@ sequenceDiagram
 
 ---
 
-## 6. Патерни ООП
-
-### 6.1 Strategy — як відстежувати вправу
-
-Вага×повтори, лише повтори і час по-різному вводяться, рахують об'єм і визначають рекорд.
-Уся ця різниця винесена у стратегії. Формула 1ПМ — ще одна стратегія, вкладена в першу.
-
-```mermaid
-classDiagram
-    direction LR
-    class TrackingStrategy {
-        <<protocol>>
-        +fields: [SetField]
-        +scoreTitle: String
-        +isComplete(SetValues) Bool
-        +volume(SetValues) Double
-        +score(SetValues) Double
-        +format(SetValues) String
-    }
-    class WeightRepsTracking {
-        +formula: OneRepMaxFormula
-    }
-    class RepsTracking
-    class DurationTracking
-
-    class OneRepMaxFormula {
-        <<protocol>>
-        +estimate(weight, reps) Double
-    }
-    class EpleyFormula
-    class BrzyckiFormula
-
-    TrackingStrategy <|.. WeightRepsTracking
-    TrackingStrategy <|.. RepsTracking
-    TrackingStrategy <|.. DurationTracking
-    WeightRepsTracking o-- OneRepMaxFormula
-    OneRepMaxFormula <|.. EpleyFormula
-    OneRepMaxFormula <|.. BrzyckiFormula
-
-    class TrackingType {
-        <<enum>>
-        weightReps
-        reps
-        duration
-        +strategy: TrackingStrategy
-    }
-    TrackingType ..> TrackingStrategy : фабричний метод
-```
-
-### 6.2 Command — скасування дій
-
-```mermaid
-classDiagram
-    direction LR
-    class SessionCommand {
-        <<protocol>>
-        +title: String
-        +execute(inout TrainingSession)
-        +undo(inout TrainingSession)
-    }
-    class AddSetCommand
-    class RemoveSetCommand
-    class ReplaceSetCommand {
-        +before: LoggedSet
-        +after: LoggedSet
-    }
-    class AddItemsCommand
-    class RemoveItemCommand
-
-    SessionCommand <|.. AddSetCommand
-    SessionCommand <|.. RemoveSetCommand
-    SessionCommand <|.. ReplaceSetCommand
-    SessionCommand <|.. AddItemsCommand
-    SessionCommand <|.. RemoveItemCommand
-
-    class TrainingRecorder {
-        -undoStack: [SessionCommand]
-        +perform(SessionCommand)
-        +undo()
-    }
-    TrainingRecorder o-- SessionCommand : зберігає історію
-```
-
-### 6.3 Composite + Visitor — інтервальні тренування
-
-```mermaid
-classDiagram
-    direction TB
-    class WorkoutComponent {
-        <<protocol>>
-        +totalDuration: TimeInterval
-        +intervalCount: Int
-        +accept(inout WorkoutVisitor)
-    }
-    class Interval {
-        <<leaf>>
-        +kind: IntervalKind
-        +duration: TimeInterval
-    }
-    class RepeatBlock {
-        <<composite>>
-        +repetitions: Int
-        +children: [WorkoutNode]
-    }
-    class WorkoutNode {
-        <<enum>>
-        interval(Interval)
-        block(RepeatBlock)
-    }
-    WorkoutComponent <|.. Interval
-    WorkoutComponent <|.. RepeatBlock
-    WorkoutComponent <|.. WorkoutNode
-    RepeatBlock *-- WorkoutNode : children
-
-    class WorkoutVisitor {
-        <<protocol>>
-        +visit(Interval)
-        +visit(RepeatBlock)
-    }
-    class ScheduleBuilder {
-        +schedule: [ScheduledInterval]
-    }
-    class TextExportVisitor {
-        +lines: [String]
-    }
-    WorkoutVisitor <|.. ScheduleBuilder
-    WorkoutVisitor <|.. TextExportVisitor
-    WorkoutComponent ..> WorkoutVisitor : accept
-```
-
-Дерево `Розминка → 3 × [Присідання, Відпочинок] → Заминка` розгортається `ScheduleBuilder`-ом у плаский
-розклад, який виконує таймер:
-
-```mermaid
-flowchart LR
-    W["Workout"] --> A["Розминка 3:00"]
-    W --> B["↻ Коло ×3"]
-    W --> Z["Заминка 2:00"]
-    B --> B1["Присідання 0:40"]
-    B --> B2["Відпочинок 0:20"]
-
-    W -. "ScheduleBuilder" .-> S["Розминка → Присідання → Відпочинок →<br/>Присідання → Відпочинок → Присідання →<br/>Відпочинок → Заминка"]
-
-    style B fill:#E3F2FD,stroke:#1E88E5
-    style S fill:#E8F5E9,stroke:#43A047
-```
-
-### 6.4 State + Observer — таймер
-
-```mermaid
-stateDiagram-v2
-    [*] --> Idle
-    Idle --> Running : start()
-    Running --> Paused : pause()
-    Paused --> Running : resume()
-    Running --> Running : skip() / seek
-    Paused --> Paused : skip() / seek
-    Running --> Finished : час вийшов / skip на останньому
-    Paused --> Finished : skip на останньому
-    Finished --> [*]
-
-    note right of Running
-        elapsed = elapsedBefore + (now − startedAt)
-        час рахується від Date, тож таймер
-        не «пливе» і доганяє після фону
-    end note
-```
-
-```mermaid
-classDiagram
-    direction LR
-    class WorkoutSession {
-        -state: SessionState
-        -observers: [WeakObserver]
-        +start() pause() resume() skip() tick()
-        +transition(to: SessionState)
-    }
-    class SessionState {
-        <<protocol>>
-        +phase: SessionPhase
-        +elapsed(at: Date) TimeInterval
-        +start() pause() resume() seek()
-    }
-    class IdleState
-    class RunningState
-    class PausedState
-    class FinishedState
-    SessionState <|.. IdleState
-    SessionState <|.. RunningState
-    SessionState <|.. PausedState
-    SessionState <|.. FinishedState
-    WorkoutSession o-- SessionState
-
-    class WorkoutSessionObserver {
-        <<protocol>>
-        +didBegin(interval)
-        +countdown(secondsLeft)
-        +didFinish()
-    }
-    class SoundCuePlayer
-    class HapticFeedback
-    WorkoutSessionObserver <|.. SoundCuePlayer
-    WorkoutSessionObserver <|.. HapticFeedback
-    WorkoutSession o-- WorkoutSessionObserver : weak
-
-    class TimeSource {
-        <<protocol>>
-        +now: Date
-    }
-    WorkoutSession --> TimeSource : DI
-    class RestTimer
-    RestTimer --> WorkoutSession : перевикористовує
-```
-
-### 6.5 Builder + Factory — програми
-
-```mermaid
-flowchart LR
-    T["ProgramTemplate.push<br/>(Factory)"] --> B["ProgramBuilder(&quot;Push&quot;)"]
-    B --> B1[".exercise(&quot;bench-press&quot;, 4×8, 60 кг)"]
-    B1 --> B2[".exercise(&quot;overhead-press&quot;, 3×8, 40 кг)"]
-    B2 --> B3[".intervals(tabataID)"]
-    B3 --> P(["build() → Program"])
-    style P fill:#E8F5E9,stroke:#43A047
-```
-
-### 6.6 Facade — каталог вправ
-
-```mermaid
-flowchart LR
-    UI["Екрани"] --> F["ExerciseLibrary<br/>(Facade)"]
-    F --> C["ExerciseCatalog<br/>45 вбудованих"]
-    F --> S["DocumentStore‹Exercise›<br/>власні вправи"]
-    style F fill:#F3E5F5,stroke:#8E24AA
-```
-
-### Підсумкова карта патернів
-
-| Патерн | Тип | Де |
-|---|---|---|
-| Strategy | поведінковий | `TrackingStrategy`, `OneRepMaxFormula` |
-| Command | поведінковий | `SessionCommand` + 5 команд |
-| State | поведінковий | `SessionState` + 4 стани |
-| Observer | поведінковий | `WorkoutSessionObserver` |
-| Visitor | поведінковий | `ScheduleBuilder`, `TextExportVisitor` |
-| Composite | структурний | `Interval`, `RepeatBlock`, `WorkoutNode` |
-| Facade | структурний | `ExerciseLibrary` |
-| Builder | породжувальний | `ProgramBuilder` |
-| Factory / Factory Method | породжувальний | `ProgramTemplate`, `WorkoutTemplate`, `TrackingType.strategy`, `ExerciseIllustration.make` |
-| Prototype | породжувальний | `Workout.duplicated()` |
-| Repository | архітектурний | `Repository<Entity>` |
-| Dependency Injection | архітектурний | `TimeSource`, репозиторії, Composition Root |
-
----
-
-## 7. Зберігання даних
+## 6. Зберігання даних
 
 Кожен агрегат (програма, тренування, таймер, власна вправа) зберігається **цілим JSON-документом** в одній
 таблиці SwiftData. Окремими колонками — лише ключ, тип і дата для сортування. Це простіше за нормалізовану
@@ -644,7 +388,7 @@ classDiagram
 
 ---
 
-## 8. Ілюстрації вправ
+## 7. Ілюстрації вправ
 
 Ілюстрації не є картинками: це **дані + рендерер**. Опис руху (`MovementPattern`) — дві ключові пози скелета
 і реквізит. Рендерер нічого не знає про конкретні вправи.
@@ -674,17 +418,17 @@ flowchart TB
 
 ---
 
-## 9. Тести
+## 8. Тести
 
-71 тест на Swift Testing покриває доменний шар і сховище, без UI:
+72 тести на Swift Testing покриває доменний шар і сховище, без UI:
 
 ```mermaid
 pie showData
     title Тести за областями
-    "Інтервали: Composite, Visitor, State" : 30
-    "Зал: стратегії, програми, Commands, Recorder" : 16
+    "Інтервали: дерево, розклад, таймер" : 30
+    "Зал: типи вправ, програми, скасування, Recorder" : 17
     "Аналітика й статистика" : 13
-    "Ілюстрації: скелет, IK, патерни" : 8
+    "Ілюстрації: скелет, IK, пози" : 8
     "Сховище й сідер" : 4
 ```
 
@@ -693,7 +437,7 @@ pie showData
 
 ---
 
-## 10. Структура папок
+## 9. Структура папок
 
 ```
 Zalizo/
@@ -703,8 +447,7 @@ Zalizo/
 │   ├── Gym/             Exercise · Program · TrainingSession · Tracking · SessionCommand
 │   │                    ProgressAnalyzer · StatisticsCalculator
 │   ├── Illustration/    Skeleton · MovementPattern · ExerciseIllustration
-│   ├── Composite/       Workout · WorkoutComponent · редагування дерева
-│   ├── Visitors/        ScheduleBuilder · TextExportVisitor
+│   ├── Composite/       Workout (розклад, експорт) · WorkoutComponent · редагування дерева
 │   └── Session/         WorkoutSession · SessionState · Observer · TimeSource
 ├── Persistence/         Repository · DocumentStore · ExerciseLibrary
 ├── Services/            SoundCuePlayer · HapticFeedback
@@ -716,5 +459,5 @@ Zalizo/
     ├── Exercises/       каталог і екран вправи
     ├── List/ Editor/ Run/   інтервальні таймери
     └── Components/      ExerciseFigure, спільні елементи
-ZalizoTests/             71 тест
+ZalizoTests/             72 тести
 ```

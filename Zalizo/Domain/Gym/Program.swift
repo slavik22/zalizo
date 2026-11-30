@@ -47,51 +47,31 @@ struct Program: Codable, Hashable, Identifiable, Sendable {
     }
 }
 
-// MARK: - Builder
+// MARK: - Короткі конструктори пунктів програми
 
-/// **Builder.** Покрокове, читабельне створення програми:
-/// `ProgramBuilder("Push").exercise("bench-press", sets: 4, reps: 8, weight: 60).build()`.
-/// Кожен крок повертає нову копію (value-семантика), тож будівельник безпечно перевикористовувати.
-struct ProgramBuilder {
-    private var program: Program
-
-    init(_ name: String) {
-        program = Program(name: name)
-    }
-
-    func exercise(_ exerciseID: String, sets: Int, reps: Int, weight: Double? = nil, rest: Int = 90) -> ProgramBuilder {
-        adding(.exercise(PlannedExercise(
+extension ProgramItem {
+    /// Вправа з однаковими підходами: `.lift("bench-press", sets: 4, reps: 8, weight: 60)`.
+    static func lift(_ exerciseID: String, sets: Int, reps: Int, weight: Double? = nil, rest: Int = 90) -> ProgramItem {
+        .exercise(PlannedExercise(
             exerciseID: exerciseID,
             sets: Array(repeating: SetValues(weight: weight, reps: reps), count: sets),
             restSeconds: rest
-        )))
+        ))
     }
 
-    func timed(_ exerciseID: String, sets: Int, seconds: TimeInterval, rest: Int = 60) -> ProgramBuilder {
-        adding(.exercise(PlannedExercise(
+    /// Вправа на час: `.timed("plank", sets: 3, seconds: 60)`.
+    static func timed(_ exerciseID: String, sets: Int, seconds: TimeInterval, rest: Int = 60) -> ProgramItem {
+        .exercise(PlannedExercise(
             exerciseID: exerciseID,
             sets: Array(repeating: SetValues(duration: seconds), count: sets),
             restSeconds: rest
-        )))
-    }
-
-    func intervals(_ workoutID: UUID?) -> ProgramBuilder {
-        guard let workoutID else { return self }
-        return adding(.intervals(IntervalReference(workoutID: workoutID)))
-    }
-
-    func build() -> Program { program }
-
-    private func adding(_ item: ProgramItem) -> ProgramBuilder {
-        var copy = self
-        copy.program.items.append(item)
-        return copy
+        ))
     }
 }
 
-// MARK: - Factory
+// MARK: - Шаблони
 
-/// **Factory.** Готові програми, зібрані через Builder.
+/// Готові програми.
 enum ProgramTemplate: String, CaseIterable, Identifiable {
     case push, pull, legs, fullBody
 
@@ -119,38 +99,37 @@ enum ProgramTemplate: String, CaseIterable, Identifiable {
     func make(finisher: UUID? = nil) -> Program {
         switch self {
         case .push:
-            ProgramBuilder(title)
-                .exercise("bench-press", sets: 4, reps: 8, weight: 60, rest: 120)
-                .exercise("incline-dumbbell-press", sets: 3, reps: 10, weight: 22)
-                .exercise("overhead-press", sets: 3, reps: 8, weight: 40)
-                .exercise("lateral-raise", sets: 3, reps: 12, weight: 8, rest: 60)
-                .exercise("triceps-pushdown", sets: 3, reps: 12, weight: 25, rest: 60)
-                .build()
+            Program(name: title, items: [
+                .lift("bench-press", sets: 4, reps: 8, weight: 60, rest: 120),
+                .lift("incline-dumbbell-press", sets: 3, reps: 10, weight: 22),
+                .lift("overhead-press", sets: 3, reps: 8, weight: 40),
+                .lift("lateral-raise", sets: 3, reps: 12, weight: 8, rest: 60),
+                .lift("triceps-pushdown", sets: 3, reps: 12, weight: 25, rest: 60),
+            ])
         case .pull:
-            ProgramBuilder(title)
-                .exercise("deadlift", sets: 3, reps: 5, weight: 100, rest: 180)
-                .exercise("pull-up", sets: 3, reps: 8)
-                .exercise("barbell-row", sets: 3, reps: 8, weight: 60)
-                .exercise("lat-pulldown", sets: 3, reps: 10, weight: 50)
-                .exercise("hammer-curl", sets: 3, reps: 12, weight: 14, rest: 60)
-                .build()
+            Program(name: title, items: [
+                .lift("deadlift", sets: 3, reps: 5, weight: 100, rest: 180),
+                .lift("pull-up", sets: 3, reps: 8),
+                .lift("barbell-row", sets: 3, reps: 8, weight: 60),
+                .lift("lat-pulldown", sets: 3, reps: 10, weight: 50),
+                .lift("hammer-curl", sets: 3, reps: 12, weight: 14, rest: 60),
+            ])
         case .legs:
-            ProgramBuilder(title)
-                .exercise("squat", sets: 4, reps: 8, weight: 80, rest: 150)
-                .exercise("romanian-deadlift", sets: 3, reps: 10, weight: 70, rest: 120)
-                .exercise("leg-press", sets: 3, reps: 12, weight: 140)
-                .exercise("lying-leg-curl", sets: 3, reps: 12, weight: 35, rest: 60)
-                .exercise("standing-calf-raise", sets: 4, reps: 15, weight: 60, rest: 60)
-                .timed("plank", sets: 3, seconds: 60)
-                .build()
+            Program(name: title, items: [
+                .lift("squat", sets: 4, reps: 8, weight: 80, rest: 150),
+                .lift("romanian-deadlift", sets: 3, reps: 10, weight: 70, rest: 120),
+                .lift("leg-press", sets: 3, reps: 12, weight: 140),
+                .lift("lying-leg-curl", sets: 3, reps: 12, weight: 35, rest: 60),
+                .lift("standing-calf-raise", sets: 4, reps: 15, weight: 60, rest: 60),
+                .timed("plank", sets: 3, seconds: 60),
+            ])
         case .fullBody:
-            ProgramBuilder(title)
-                .exercise("squat", sets: 3, reps: 8, weight: 70, rest: 120)
-                .exercise("bench-press", sets: 3, reps: 8, weight: 55, rest: 120)
-                .exercise("dumbbell-row", sets: 3, reps: 10, weight: 24)
-                .exercise("dumbbell-shoulder-press", sets: 3, reps: 10, weight: 16)
-                .intervals(finisher)
-                .build()
+            Program(name: title, items: [
+                .lift("squat", sets: 3, reps: 8, weight: 70, rest: 120),
+                .lift("bench-press", sets: 3, reps: 8, weight: 55, rest: 120),
+                .lift("dumbbell-row", sets: 3, reps: 10, weight: 24),
+                .lift("dumbbell-shoulder-press", sets: 3, reps: 10, weight: 16),
+            ] + (finisher.map { [.intervals(IntervalReference(workoutID: $0))] } ?? []))
         }
     }
 }

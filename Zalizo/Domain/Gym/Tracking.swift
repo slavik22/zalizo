@@ -59,30 +59,13 @@ enum SetField: String, Hashable, Identifiable, Sendable {
     var allowsDecimal: Bool { self == .weight }
 }
 
-// MARK: - Strategy: оцінка одноповторного максимуму
+// MARK: - Оцінка одноповторного максимуму
 
-/// **Strategy.** Різні формули оцінки 1ПМ (максимальної ваги на один повтор)
-/// взаємозамінні — стратегія відстеження не знає, яка саме формула використовується.
-protocol OneRepMaxFormula {
-    var name: String { get }
-    func estimate(weight: Double, reps: Int) -> Double
-}
-
-struct EpleyFormula: OneRepMaxFormula {
-    var name: String { "Epley" }
-
-    func estimate(weight: Double, reps: Int) -> Double {
+enum OneRepMax {
+    /// Формула Епплі: оцінка максимальної ваги на один повтор за вагою та кількістю повторів.
+    static func epley(weight: Double, reps: Int) -> Double {
         guard weight > 0, reps > 0 else { return 0 }
         return reps == 1 ? weight : weight * (1 + Double(reps) / 30)
-    }
-}
-
-struct BrzyckiFormula: OneRepMaxFormula {
-    var name: String { "Brzycki" }
-
-    func estimate(weight: Double, reps: Int) -> Double {
-        guard weight > 0, reps > 0 else { return 0 }
-        return weight * 36 / Double(37 - min(reps, 36))
     }
 }
 
@@ -107,8 +90,6 @@ extension TrackingStrategy {
 }
 
 struct WeightRepsTracking: TrackingStrategy {
-    var formula: any OneRepMaxFormula = EpleyFormula()
-
     var fields: [SetField] { [.weight, .reps] }
     var scoreTitle: String { "1ПМ (оцінка)" }
 
@@ -121,7 +102,7 @@ struct WeightRepsTracking: TrackingStrategy {
     }
 
     func score(of values: SetValues) -> Double {
-        formula.estimate(weight: values.weight ?? 0, reps: values.reps ?? 0)
+        OneRepMax.epley(weight: values.weight ?? 0, reps: values.reps ?? 0)
     }
 
     func format(_ values: SetValues) -> String {
@@ -154,7 +135,7 @@ struct DurationTracking: TrackingStrategy {
 }
 
 extension TrackingType {
-    /// Фабричний метод: обирає стратегію для типу вправи.
+    /// Стратегія для типу вправи.
     var strategy: any TrackingStrategy {
         switch self {
         case .weightReps: WeightRepsTracking()

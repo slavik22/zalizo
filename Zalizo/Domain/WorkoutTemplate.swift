@@ -1,6 +1,6 @@
 import Foundation
 
-/// **Factory.** Створює готові тренування за шаблоном. Клієнт обирає лише тип,
+/// Готові тренування за шаблоном. Клієнт обирає лише тип,
 /// а знання про структуру (скільки раундів, які інтервали) інкапсульоване тут.
 enum WorkoutTemplate: String, CaseIterable, Identifiable {
     case demo, tabata, hiit, emom

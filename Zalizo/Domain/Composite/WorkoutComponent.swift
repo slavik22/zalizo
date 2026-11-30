@@ -25,8 +25,6 @@ protocol WorkoutComponent {
     var totalDuration: TimeInterval { get }
     /// Скільки інтервалів реально буде виконано (з урахуванням повторів).
     var intervalCount: Int { get }
-    /// **Visitor.** Подвійна диспетчеризація: вузол сам обирає потрібний метод відвідувача.
-    func accept<V: WorkoutVisitor>(_ visitor: inout V)
 }
 
 /// Листок дерева — один відрізок часу.
@@ -39,8 +37,6 @@ struct Interval: WorkoutComponent, Codable, Hashable, Sendable {
     var title: String { name.isEmpty ? kind.title : name }
     var totalDuration: TimeInterval { duration }
     var intervalCount: Int { 1 }
-
-    func accept<V: WorkoutVisitor>(_ visitor: inout V) { visitor.visit(self) }
 }
 
 /// Контейнер — повторює свої дочірні вузли `repetitions` разів.
@@ -60,8 +56,6 @@ struct RepeatBlock: WorkoutComponent, Codable, Hashable, Sendable {
     var intervalCount: Int {
         repetitions * children.reduce(0) { $0 + $1.intervalCount }
     }
-
-    func accept<V: WorkoutVisitor>(_ visitor: inout V) { visitor.visit(self) }
 }
 
 /// Вузол дерева. Замість ієрархії класів з наслідуванням (`class Block: Component`)
@@ -84,11 +78,4 @@ enum WorkoutNode: WorkoutComponent, Codable, Hashable, Sendable, Identifiable {
     var title: String { component.title }
     var totalDuration: TimeInterval { component.totalDuration }
     var intervalCount: Int { component.intervalCount }
-
-    func accept<V: WorkoutVisitor>(_ visitor: inout V) {
-        switch self {
-        case .interval(let interval): interval.accept(&visitor)
-        case .block(let block): block.accept(&visitor)
-        }
-    }
 }

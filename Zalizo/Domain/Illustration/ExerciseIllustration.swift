@@ -8,7 +8,7 @@ struct ExerciseIllustration: Equatable {
     let highlight: Set<BodySegment>
     let muscle: MuscleGroup
 
-    /// **Factory Method.** Підбирає ілюстрацію для будь-якої вправи, зокрема власної:
+    /// Підбирає ілюстрацію для будь-якої вправи, зокрема власної:
     /// для невідомих вправ патерн обирається за групою м'язів.
     static func make(for exercise: Exercise) -> ExerciseIllustration {
         ExerciseIllustration(

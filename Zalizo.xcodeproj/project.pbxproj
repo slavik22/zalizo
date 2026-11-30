@@ -42,7 +42,6 @@
 		9851A87D3CBC5DFCC88A93E7 /* SessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4718FF3072EDAA0D4C697CB2 /* SessionTests.swift */; };
 		A4E6C5D98353EDD66049CB97 /* Program.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1304497F92967D258A8C8E86 /* Program.swift */; };
 		A7AEEEE07D0B3AD9A8DBE9D2 /* DocumentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C35BFD13BAE0CC9ADE24838D /* DocumentStore.swift */; };
-		B259D4B073E119E34997A2D8 /* WorkoutVisitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB8A77AB9EE8EEB466E4913 /* WorkoutVisitor.swift */; };
 		B75D36D628BA899A925FB063 /* SampleDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4580F8DA7EA4414D0513380 /* SampleDataSeeder.swift */; };
 		B92AEE68348A7DC78779AFA0 /* TimeSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A88ACE7A6BD94AF1A0F18B2 /* TimeSource.swift */; };
 		BB4F896C0D5E3DD9AAC984FE /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB067CDED76BA84BB347BC7C /* HistoryView.swift */; };
@@ -83,7 +82,6 @@
 		3123E95217CF327297F8087B /* ExerciseFigure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseFigure.swift; sourceTree = "<group>"; };
 		31B7156B3F5611C76AD7A33C /* RunWorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunWorkoutView.swift; sourceTree = "<group>"; };
 		3755CF7665C90AAC6B6B9D2B /* ExerciseLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseLibrary.swift; sourceTree = "<group>"; };
-		3AB8A77AB9EE8EEB466E4913 /* WorkoutVisitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutVisitor.swift; sourceTree = "<group>"; };
 		3B906F4474666EA875FBF842 /* NodeEditors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeEditors.swift; sourceTree = "<group>"; };
 		3F5BF0429A5B53DDAD4F14CB /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		44A5B05B75190F64F883E6E3 /* SessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionState.swift; sourceTree = "<group>"; };
@@ -236,7 +234,6 @@
 				BB1CA0F1016F82458DB3390A /* Gym */,
 				AB20768A14FA960FA2C4518E /* Illustration */,
 				36EC5FC03DA05FBE35ADD4E1 /* Session */,
-				F0E7AE6CBD0646387932DC3C /* Visitors */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -359,14 +356,6 @@
 			path = Session;
 			sourceTree = "<group>";
 		};
-		F0E7AE6CBD0646387932DC3C /* Visitors */ = {
-			isa = PBXGroup;
-			children = (
-				3AB8A77AB9EE8EEB466E4913 /* WorkoutVisitor.swift */,
-			);
-			path = Visitors;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -483,7 +472,6 @@
 				FCCE4A91A5888858D18FF909 /* WorkoutSessionObserver.swift in Sources */,
 				7CD825961DD64AF4404C0B3A /* WorkoutTemplate.swift in Sources */,
 				558902A40D342D9A74A1F047 /* WorkoutTreeEditing.swift in Sources */,
-				B259D4B073E119E34997A2D8 /* WorkoutVisitor.swift in Sources */,
 				0876351B398DC7C5CFB33844 /* ZalizoApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
