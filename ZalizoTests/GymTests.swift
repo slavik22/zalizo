@@ -20,22 +20,20 @@ private func finishedSession(day n: Int, _ exercises: [LoggedExercise]) -> Train
     TrainingSession(name: "Push", startedAt: day(n), finishedAt: day(n).addingTimeInterval(3600), items: exercises.map { .exercise($0) })
 }
 
-@Suite("Strategy: відстеження і формули 1ПМ")
+@Suite("Strategy: відстеження і оцінка 1ПМ")
 struct TrackingTests {
 
-    @Test func epleyAndBrzycki() {
-        #expect(EpleyFormula().estimate(weight: 100, reps: 1) == 100)
-        #expect(EpleyFormula().estimate(weight: 100, reps: 10) == 100 * (1 + 10.0 / 30))
-        #expect(BrzyckiFormula().estimate(weight: 100, reps: 1) == 100)
-        #expect(BrzyckiFormula().estimate(weight: 0, reps: 5) == 0)
+    @Test func epleyEstimate() {
+        #expect(OneRepMax.epley(weight: 100, reps: 1) == 100)
+        #expect(OneRepMax.epley(weight: 100, reps: 10) == 100 * (1 + 10.0 / 30))
+        #expect(OneRepMax.epley(weight: 0, reps: 5) == 0)
     }
 
-    @Test func formulaIsInjectable() {
-        let epley = WeightRepsTracking(formula: EpleyFormula())
-        let brzycki = WeightRepsTracking(formula: BrzyckiFormula())
+    @Test func weightRepsScoreAndVolume() {
+        let tracking = WeightRepsTracking()
         let set = SetValues(weight: 80, reps: 8)
-        #expect(epley.score(of: set) != brzycki.score(of: set))
-        #expect(epley.volume(of: set) == 640)
+        #expect(tracking.score(of: set) == OneRepMax.epley(weight: 80, reps: 8))
+        #expect(tracking.volume(of: set) == 640)
     }
 
     @Test func strategiesDifferPerType() {
@@ -72,23 +70,27 @@ struct TrackingTests {
     }
 }
 
-@Suite("Builder і шаблони програм")
+@Suite("Програми і шаблони")
 struct ProgramTests {
 
-    @Test func builderAddsItemsInOrder() {
+    @Test func itemHelpersBuildPlannedSets() {
         let finisher = UUID()
-        let program = ProgramBuilder("Test")
-            .exercise("bench-press", sets: 4, reps: 8, weight: 60)
-            .timed("plank", sets: 2, seconds: 45)
-            .intervals(finisher)
-            .intervals(nil)
-            .build()
+        let program = Program(name: "Test", items: [
+            .lift("bench-press", sets: 4, reps: 8, weight: 60),
+            .timed("plank", sets: 2, seconds: 45),
+            .intervals(IntervalReference(workoutID: finisher)),
+        ])
 
         #expect(program.items.count == 3)
         #expect(program.plannedExercises.map(\.exerciseID) == ["bench-press", "plank"])
         #expect(program.plannedExercises[0].sets == Array(repeating: SetValues(weight: 60, reps: 8), count: 4))
         guard case .intervals(let reference) = program.items[2] else { Issue.record("no intervals"); return }
         #expect(reference.workoutID == finisher)
+    }
+
+    @Test func fullBodyFinisherIsOptional() {
+        #expect(ProgramTemplate.fullBody.make(finisher: UUID()).items.count == 5)
+        #expect(ProgramTemplate.fullBody.make().items.count == 4)
     }
 
     @Test func templatesUseOnlyKnownExercises() {
@@ -170,7 +172,7 @@ struct AnalyzerTests {
         #expect(records.sessionCount == 2)
         #expect(records.heaviestWeight == 70)
         #expect(records.bestSetVolume == 480)
-        #expect(records.bestScore == EpleyFormula().estimate(weight: 70, reps: 5))
+        #expect(records.bestScore == OneRepMax.epley(weight: 70, reps: 5))
     }
 
     @Test func personalRecordsOnlyWhenBeatingHistory() {
@@ -216,11 +218,11 @@ struct RecorderTests {
 
     @Test func startFromProgramUsesPlanAndPrevious() {
         let tabata = workouts.create(from: .tabata)
-        let program = ProgramBuilder("Push")
-            .exercise("bench-press", sets: 3, reps: 8)          // вага не вказана → з минулого разу
-            .exercise("unknown-exercise", sets: 3, reps: 8)     // невідома вправа пропускається
-            .intervals(tabata.id)
-            .build()
+        let program = Program(name: "Push", items: [
+            .lift("bench-press", sets: 3, reps: 8),          // вага не вказана → з минулого разу
+            .lift("unknown-exercise", sets: 3, reps: 8),     // невідома вправа пропускається
+            .intervals(IntervalReference(workoutID: tabata.id)),
+        ])
         recorder.start(program)
 
         let session = try! #require(recorder.session)
@@ -231,7 +233,7 @@ struct RecorderTests {
     }
 
     @Test func toggleFillsFromTargetStartsRestAndUndoes() {
-        recorder.start(ProgramBuilder("P").exercise("bench-press", sets: 1, reps: 8, weight: 60, rest: 90).build())
+        recorder.start(Program(name: "P", items: [.lift("bench-press", sets: 1, reps: 8, weight: 60, rest: 90)]))
         let setID = recorder.session!.exercises[0].sets[0].id
 
         #expect(recorder.toggleSet(setID, in: benchID))
@@ -267,7 +269,7 @@ struct RecorderTests {
     }
 
     @Test func finishSavesOnlyCompletedWorkAndDetectsRecords() {
-        recorder.start(ProgramBuilder("Push").exercise("bench-press", sets: 3, reps: 8, weight: 60).build())
+        recorder.start(Program(name: "Push", items: [.lift("bench-press", sets: 3, reps: 8, weight: 60)]))
         let exercise = recorder.session!.exercises[0]
         recorder.toggleSet(exercise.sets[0].id, in: exercise.id)
         recorder.toggleSet(exercise.sets[1].id, in: exercise.id)

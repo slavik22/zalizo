@@ -33,8 +33,8 @@ struct CompositeTests {
     }
 }
 
-@Suite("Visitor: розклад і експорт")
-struct VisitorTests {
+@Suite("Розклад і експорт")
+struct ScheduleTests {
 
     @Test func scheduleUnrollsRepetitionsInOrder() {
         let workout = Workout(name: "T", steps: [
@@ -142,7 +142,7 @@ struct TreeEditingTests {
     }
 }
 
-@Suite("Prototype, Factory, Codable")
+@Suite("Копіювання, шаблони, Codable")
 struct ModelTests {
 
     @Test func duplicateHasNewIDsAndSameStructure() {
